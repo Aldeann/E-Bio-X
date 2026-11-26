@@ -1,6 +1,14 @@
 <template>
   <div>
-    <h1 class="text-2xl sm:text-3xl font-bold text-green-500">{{ course.name }}</h1>
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-2xl sm:text-3xl font-bold text-green-500">{{ course.name }}</h1>
+      <button
+        @click="showEditClassNameSwal"
+        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-green-300 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 text-xs sm:text-sm font-medium">
+        <Icon name="material-symbols:edit-rounded" class="w-4 h-4" />
+        Ubah
+      </button>
+    </div>
     <span class="text-sm sm:text-lg text-gray-700 dark:text-gray-300">Bareng {{ course.teacher }}</span>
 
     <div class="flex overflow-x-auto mt-3 sm:mt-4 space-x-2 pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
@@ -102,10 +110,13 @@
 </template>
 
 <script setup>
+import { useSwal } from "~/utils/swal";
+
 const token = useCookie("access_token").value;
 const route = useRoute();
 const toast = useToast();
 const config = useRuntimeConfig();
+const swal = useSwal();
 
 const courseId = route.params.id;
 const activeTab = ref("materi");
@@ -122,6 +133,54 @@ const fetchCourse = async () => {
     course.value = response;
   } catch (error) {
     toast.add({title: 'Gagal mengambil data kelas.', color: 'red' });
+  }
+};
+
+const showEditClassNameSwal = async () => {
+  const { value: newName } = await swal.fire({
+    title: "Ubah Nama Kelas",
+    input: "text",
+    inputLabel: "Nama Kelas",
+    inputValue: course.value.name,
+    inputPlaceholder: "Masukkan nama kelas",
+    showCancelButton: true,
+    confirmButtonText: "Simpan",
+    cancelButtonText: "Batal",
+    inputValidator: (value) => {
+      const cleaned = value ? value.trim() : "";
+      if (!cleaned) {
+        return "Nama kelas wajib diisi!";
+      }
+      if (cleaned.length > 100) {
+        return "Nama kelas maksimal 100 karakter.";
+      }
+    },
+  });
+
+  if (!newName) {
+    return;
+  }
+
+  const cleanedName = newName.trim();
+  if (cleanedName === course.value.name) {
+    return;
+  }
+
+  try {
+    await $fetch(`${config.public.backend}/api/courses/${courseId}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name: cleanedName }),
+    });
+
+    await fetchCourse();
+    toast.add({ title: "Nama kelas berhasil diperbarui.", color: "green" });
+  } catch (err) {
+    const message = err?.data?.error || "Gagal memperbarui nama kelas.";
+    toast.add({ title: message, color: "red" });
   }
 };
 

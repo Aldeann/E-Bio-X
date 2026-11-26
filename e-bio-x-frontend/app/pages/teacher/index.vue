@@ -28,13 +28,21 @@
       </div>
       <AppCard v-for="(kelas, index) in myCourses" :key="index" withShadow class="relative">
         <div class="p-4">
-          <button
-            @click="deleteClass(kelas.id)"
-            class="absolute top-1 right-1 text-red-600 w-9 h-9 flex items-center justify-center rounded-lg hover:text-red-700 hover:bg-red-50 dark:hover:bg-gray-800 transition"
-            aria-label="Hapus kelas">
-            <Icon name="material-symbols:delete-rounded" class="w-5 h-5" />
-          </button>
-          <div class="flex justify-between items-start mb-2 pr-8">
+          <div class="absolute top-1 right-1 flex items-center">
+            <button
+              @click="showEditClassSwal(kelas)"
+              class="text-guru-600 w-9 h-9 flex items-center justify-center rounded-lg hover:text-guru-800 hover:bg-guru-50 dark:hover:bg-gray-800 transition"
+              aria-label="Ubah nama kelas">
+              <Icon name="material-symbols:edit-rounded" class="w-5 h-5" />
+            </button>
+            <button
+              @click="deleteClass(kelas.id)"
+              class="text-red-600 w-9 h-9 flex items-center justify-center rounded-lg hover:text-red-700 hover:bg-red-50 dark:hover:bg-gray-800 transition"
+              aria-label="Hapus kelas">
+              <Icon name="material-symbols:delete-rounded" class="w-5 h-5" />
+            </button>
+          </div>
+          <div class="flex justify-between items-start mb-2 pr-16">
             <h5 class="text-lg font-semibold truncate">{{ kelas.name }}</h5>
             <span class="bg-guru-100 dark:bg-guru-900/40 text-guru-700 dark:text-guru-300 text-sm px-2 py-1 rounded flex items-center gap-1">
               <Icon name="mdi:account-multiple" />
@@ -132,6 +140,58 @@ const createClass = async (className) => {
     toast.add({title: 'Kelas berhasil dibuat', color: 'green' })
   } catch (err) {
     toast.add({title: 'Gagal membuat kelas.', color: 'red' })
+  }
+};
+
+const showEditClassSwal = async (kelas) => {
+  const { value: newName } = await swal.fire({
+    title: "Ubah Nama Kelas",
+    input: "text",
+    inputLabel: "Nama Kelas",
+    inputValue: kelas.name,
+    inputPlaceholder: "Masukkan nama kelas",
+    showCancelButton: true,
+    confirmButtonText: "Simpan",
+    cancelButtonText: "Batal",
+    inputValidator: (value) => {
+      const cleaned = value ? value.trim() : "";
+      if (!cleaned) {
+        return "Nama kelas wajib diisi!";
+      }
+      if (cleaned.length > 100) {
+        return "Nama kelas maksimal 100 karakter.";
+      }
+    },
+  });
+
+  if (!newName) {
+    return;
+  }
+
+  const cleanedName = newName.trim();
+  if (cleanedName === kelas.name) {
+    return;
+  }
+
+  await updateClassName(kelas.id, cleanedName);
+};
+
+const updateClassName = async (id, name) => {
+  try {
+    await $fetch(`${config.public.backend}/api/courses/${id}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name }),
+    });
+
+    await fetchCoursesData();
+    toast.add({ title: "Nama kelas berhasil diperbarui.", color: "green" });
+  } catch (err) {
+    const message = err?.data?.error || "Gagal memperbarui nama kelas.";
+    toast.add({ title: message, color: "red" });
   }
 };
 

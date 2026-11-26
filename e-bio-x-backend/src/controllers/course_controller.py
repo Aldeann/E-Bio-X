@@ -22,6 +22,15 @@ def _can_manage_course(course, user):
 def _is_enrolled(course, user):
     return Enrollment.query.filter_by(student_id=user.id, course_id=course.id).first() is not None
 
+
+def _clean_course_name(value):
+    if not isinstance(value, str):
+        return None
+    name = value.strip()
+    if not name or len(name) > 100:
+        return None
+    return name
+
 @jwt_required()
 def create_course():
     user = _user()
@@ -31,8 +40,8 @@ def create_course():
         return jsonify({"error": "Akses khusus guru"}), 403
 
     data = request.get_json(silent=True) or {}
-    name = data.get('name')
-    
+    name = _clean_course_name(data.get('name'))
+
     if not name:
         return jsonify({"error": "Course's name required"}), 400
     
@@ -238,6 +247,42 @@ def get_course_by_id(course_id):
         "teacher": course.teacher.name,
         "students_count": len(course.enrollments),
         "students": students
+    }), 200
+
+@jwt_required()
+def update_course(course_id):
+    user = _user()
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    course = Course.query.get(course_id)
+    if not course:
+        return jsonify({"error": "Course not found"}), 404
+
+    if user.role not in ('teacher', 'admin'):
+        return jsonify({"error": "Akses khusus guru"}), 403
+    if not _can_manage_course(course, user):
+        return jsonify({"error": "Anda tidak berhak mengubah kelas ini"}), 403
+
+    data = request.get_json(silent=True) or {}
+    name = _clean_course_name(data.get('name'))
+    if not name:
+        return jsonify({"error": "Nama kelas wajib diisi dan maksimal 100 karakter."}), 400
+
+    try:
+        course.name = name
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({"error": "Gagal memperbarui nama kelas"}), 500
+
+    return jsonify({
+        "message": "Nama kelas berhasil diperbarui",
+        "data": {
+            "id": course.id,
+            "name": course.name,
+            "code": f"KLS{course.id:03d}",
+        }
     }), 200
 
 @jwt_required()

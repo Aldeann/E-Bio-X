@@ -49,7 +49,7 @@ def create_app():
     
     # Import routes
     from src.controllers.user_controller import google_login, login, get_all_users, create_user, update_user, update_user_me, delete_user
-    from src.controllers.course_controller import create_course, get_courses, get_teacher_courses, get_student_courses, delete_course, enroll, out, get_course_by_id, kick
+    from src.controllers.course_controller import create_course, get_courses, get_teacher_courses, get_student_courses, delete_course, enroll, out, get_course_by_id, kick, update_course
     from src.controllers.material_controller import (
         upload_material, get_all_material, get_material_by_id, get_material_by_course, delete_material,
         update_material, publish_material, get_material_analytics,
@@ -146,6 +146,7 @@ def create_app():
     app.add_url_rule('/api/courses', view_func=get_courses, methods=['GET'])
     app.add_url_rule('/api/courses/<course_id>', view_func=get_course_by_id, methods=['GET'])
     app.add_url_rule('/api/courses/<course_id>', view_func=delete_course, methods=['DELETE'])
+    app.add_url_rule('/api/courses/<course_id>', view_func=update_course, methods=['PUT'])
     app.add_url_rule('/api/courses/teacher', view_func=get_teacher_courses, methods=['GET'])
     app.add_url_rule('/api/courses/student', view_func=get_student_courses, methods=['GET'])
     app.add_url_rule('/api/courses/enroll/<course_id>', view_func=enroll, methods=['GET', 'POST'])
