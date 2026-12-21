@@ -34,8 +34,9 @@ const practiceSectionId = ref(null);
 const practiceSectionTitle = ref("");
 // section_id -> jumlah soal latihan yang sudah disetujui guru.
 const practiceAvailable = ref({});
-// Asesmen diagnostik per bagian (non-adaptif): tombolnya berdampingan dengan
-// latihan adaptif, tapi memakai set soal dan endpoint yang berbeda.
+// Asesmen diagnostik per bagian (non-adaptif): tombolnya diletakkan di awal
+// bagian (sebelum konten), memakai set soal dan endpoint yang berbeda dari
+// latihan adaptif yang tetap di akhir bagian.
 const diagnosticOpen = ref(false);
 const diagnosticSectionId = ref(null);
 const diagnosticSectionTitle = ref("");
@@ -955,6 +956,48 @@ definePageMeta({
             />
           </div>
 
+          <!-- Asesmen diagnostik sengaja diletakkan di AWAL bagian, sebelum
+               konten dibaca. Siswa memetakan pemahamannya lebih dulu, lalu
+               membaca materi dengan gambaran yang sudah terukur. -->
+          <div
+            v-if="activeDiagnosticTotal > 0"
+            class="mb-6 rounded-xl border border-cyan-200 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/20 p-4"
+          >
+            <div class="flex flex-wrap items-center gap-3">
+              <Icon
+                name="material-symbols:fact-check"
+                class="w-6 h-6 text-cyan-700 dark:text-cyan-300 shrink-0"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] uppercase tracking-wide font-semibold text-cyan-700 dark:text-cyan-300">
+                  Awali pembelajaran bagian ini
+                </p>
+                <p class="font-semibold text-gray-800 dark:text-gray-100 mt-0.5">
+                  Asesmen Diagnostik ({{ activeDiagnosticTotal }} soal)
+                </p>
+                <p class="text-sm text-gray-600 dark:text-gray-300 mt-0.5">
+                  Kerjakan dulu sebelum membaca materi. Soalnya tetap dan dipakai untuk
+                  memetakan pemahamanmu, bukan untuk nilai.
+                </p>
+              </div>
+              <button
+                @click="openDiagnostic(activeSectionId, activeSection.title)"
+                class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-semibold flex items-center justify-center gap-1"
+              >
+                <Icon name="material-symbols:play-arrow" class="w-4 h-4" />
+                Kerjakan Asesmen Diagnostik
+              </button>
+            </div>
+            <p
+              v-if="activeDiagnosticPending"
+              class="mt-3 text-xs text-amber-600 dark:text-amber-400 flex items-start gap-1"
+            >
+              <Icon name="material-symbols:lock" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
+              Selesaikan asesmen diagnostik bagian ini ({{ activeDiagnosticAnswered }}/{{ activeDiagnosticRequired }})
+              sebelum lanjut ke bagian berikutnya.
+            </p>
+          </div>
+
           <div class="space-y-6">
             <div v-for="content in activeSection.contents" :key="content.id" class="space-y-3">
               <MaterialContentViewer
@@ -974,34 +1017,18 @@ definePageMeta({
             </div>
           </div>
 
-          <div v-if="activePracticeTotal > 0 || activeDiagnosticTotal > 0" class="mt-6 flex flex-wrap gap-2">
+          <!-- Latihan adaptif tetap di akhir bagian, setelah materi dibaca.
+               Asesmen diagnostik tidak dirangkai di sini lagi: tombolnya kini
+               ada di kartu awal bagian di atas. -->
+          <div v-if="activePracticeTotal > 0" class="mt-6 flex flex-wrap gap-2">
             <button
-              v-if="activePracticeTotal > 0"
               @click="openPractice(activeSectionId, activeSection.title)"
               class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-1"
             >
               <Icon name="material-symbols:auto-awesome" class="w-4 h-4" />
               Latihan adaptif ({{ activePracticeTotal }} soal)
             </button>
-            <button
-              v-if="activeDiagnosticTotal > 0"
-              @click="openDiagnostic(activeSectionId, activeSection.title)"
-              class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-cyan-300 dark:border-cyan-700 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-900/20 text-sm font-semibold flex items-center justify-center gap-1"
-              title="Soal tetap, dipakai mengukur tingkat materi ini"
-            >
-              <Icon name="material-symbols:fact-check" class="w-4 h-4" />
-              Asesmen Diagnostik ({{ activeDiagnosticTotal }} soal)
-            </button>
           </div>
-
-          <p
-            v-if="activeDiagnosticPending"
-            class="mt-3 text-xs text-amber-600 dark:text-amber-400 flex items-start gap-1"
-          >
-            <Icon name="material-symbols:lock" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-            Selesaikan asesmen diagnostik bagian ini ({{ activeDiagnosticAnswered }}/{{ activeDiagnosticRequired }})
-            sebelum lanjut ke bagian berikutnya.
-          </p>
 
           <div class="flex items-center justify-between mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
             <button

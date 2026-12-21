@@ -12,6 +12,12 @@ tidak mengubah perilaku fitur lain.
 > bersifat **global** dan otomatis tampil di **semua** materi. Lihat
 > [Bagian 3](#3-kata-pengantar-global).
 
+> **Pembaruan alur belajar:** *Asesmen Diagnostik* kini sengaja diletakkan
+> **di awal setiap bagian**, sebelum konten dibaca. Tombolnya tidak lagi
+> berdampingan dengan *Latihan Adaptif* di akhir bagian. Alurnya:
+> **Asesmen Diagnostik ΓåÆ baca materi ΓåÆ Latihan Adaptif**. Perubahan ini
+> berlaku baik di halaman materi maupun di Panduan Penggunaan siswa.
+
 ---
 
 ## 1. Ringkasan
@@ -250,7 +256,7 @@ Materi virus ini isinya mulai dari pengertian virus, struktur, cara ia berkemban
 ### Petunjuk Pembelajaran (5 poin)
 ```
 Bagian-bagian materi ini urut dari atas ke bawah. Klik saja di menu sebelah kiri untuk pindah, dan posisimu tersimpan otomatis.
-Di setiap bagian ada dua macam soal. Latihan Adaptif soalnya menyesuaikan kamu, jadi kalau jawabanmu banyak yang salah, soalnya bisa jadi lebih mudah. Asesmen Diagnostik soalnya tetap dan dipakai untuk mengukur tingkat kesulitan materi ini, jadi jawab sesuai pemahamanmu apa adanya.
+Di setiap bagian ada dua macam soal. Asesmen Diagnostik soalnya tetap dan dipakai untuk memetakan tingkat pemahamanmu, jadi jawab sesuai pemahamanmu apa adanya. Letaknya di awal bagian, sebelum kamu membaca konten. Latihan Adaptif ada di akhir bagian; soalnya menyesuaikan kamu, jadi kalau jawabanmu banyak yang salah, soalnya bisa jadi lebih mudah.
 Asesmen Diagnostik ini tidak bisa dilewati. Kamu baru bisa pindah ke bagian lain setelah semua soal diagnostik bagian yang sedang dibuka habis dijawab. Kalau dicoba pindah lebih dulu, akan muncul peringatan dan kamu diminta mengerjakannya dulu.
 Kalau ada bagian yang susah, tulis di Catatan atau tanya di Forum Diskusi. Bagian yang ditandai lebih mudah dicari lagi nanti.
 Kuis Terkait di atas materi sebaiknya dikerjakan setelah semua bagian selesai, sebagai gambaran akhir pemahamanmu.

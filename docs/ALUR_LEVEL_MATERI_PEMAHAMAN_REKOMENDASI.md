@@ -349,8 +349,11 @@ akurasi yang dilaporkan tidak "menipu" (`decision_tree.py:1-53`;
 ```
 GURU  ──menyiapkan──►  soal latihan (practice) + soal diagnostik (diagnostic)
                               │
-SISWA ──membaca materi──►  tombol Asesmen Diagnostik  ──►  bagian digerbang
-                              │                             (wajib sebelum lanjut)
+SISWA ──tombol Asesmen Diagnostik──►  membaca materi  ──►  latihan adaptif
+        (di awal bagian)                                    (di akhir bagian)
+                               │
+                               └─────►  bagian digerbang
+                                        (wajib sebelum lanjut)
                               ▼
                         jawaban mode='diagnostic'
                               │

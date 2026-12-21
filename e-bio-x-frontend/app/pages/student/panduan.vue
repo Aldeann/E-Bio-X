@@ -19,7 +19,7 @@
       <p class="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed">
         Panduan ini menjelaskan semua menu pada navigasi siswa beserta cara memakainya.
         Alurnya: <b>Masuk</b> → <b>Kelas Saya</b> → <b>Dasbor</b> → <b>Materi</b> →
-        <b>Belajar Materi</b> → <b>Latihan Adaptif</b> → <b>Asesmen Diagnostik</b> →
+        <b>Asesmen Diagnostik</b> → <b>Belajar Materi</b> → <b>Latihan Adaptif</b> →
         <b>Kuis</b> → <b>Riwayat Belajar</b> → <b>Forum</b> → <b>Akun</b>. Semua gambar
         ditampilkan penuh langsung di halaman, tidak perlu membukanya terlebih dahulu.
       </p>
@@ -170,12 +170,26 @@ const sections = [
     image: "/panduan-siswa/06-belajar.png",
   },
   {
+    id: "asesmen",
+    title: "Asesmen Diagnostik",
+    icon: "material-symbols:fact-check",
+    desc: "Asesmen awal untuk mengukur tingkat pemahamanmu, tersedia di awal setiap bagian.",
+    steps: [
+      "Di awal bagian materi, klik kartu <b>Asesmen Diagnostik</b> sebelum membaca konten.",
+      "Kerjakan semua soal asesmen yang muncul.",
+      "Setelah selesai, lihat ringkasan: berapa soal dijawab dan berapa yang benar.",
+      "Lanjut membaca materi bagian tersebut, lalu kerjakan latihan adaptif di akhir bagian.",
+    ],
+    note: "Asesmen diagnostik dipakai untuk memetakan pemahaman dan menyesuaikan latihan berikutnya, bukan untuk nilai.",
+    image: "/panduan-siswa/08-asesmen.png",
+  },
+  {
     id: "latihan",
     title: "Latihan Adaptif per Bagian",
     icon: "material-symbols:fitness-center",
-    desc: "Latihan yang menyesuaikan tingkat kesulitan dengan jawabanmu.",
+    desc: "Latihan yang menyesuaikan tingkat kesulitan dengan jawabanmu, tersedia setelah materi dibaca.",
     steps: [
-      "Dari halaman materi atau dasbor, klik tombol <b>Latihan adaptif</b> (menampilkan jumlah soal).",
+      "Di akhir bagian, klik tombol <b>Latihan adaptif</b> (menampilkan jumlah soal).",
       "Kerjakan satu soal per layar; tingkat soal mengikuti jawabanmu.",
       "Pilih satu opsi, lalu klik <b>Periksa Jawaban</b>.",
       "Perhatikan ikon <b>centang</b> (benar) / <b>silang</b> (salah) beserta pembahasan tiap opsi.",
@@ -183,19 +197,6 @@ const sections = [
     ],
     note: "Jawaban latihan ikut dihitung pada peta pemahaman bagian ini, jadi kerjakan dengan sungguh-sungguh.",
     image: "/panduan-siswa/07-latihan.png",
-  },
-  {
-    id: "asesmen",
-    title: "Asesmen Diagnostik",
-    icon: "material-symbols:fact-check",
-    desc: "Asesmen awal untuk mengukur tingkat pemahamanmu pada suatu bagian.",
-    steps: [
-      "Pada halaman materi (atau dasbor), klik tombol <b>Asesmen Diagnostik</b>.",
-      "Kerjakan semua soal asesmen yang muncul.",
-      "Setelah selesai, lihat ringkasan: berapa soal dijawab dan berapa yang benar.",
-    ],
-    note: "Asesmen diagnostik dipakai untuk menyesuaikan materi & latihan berikutnya, bukan untuk nilai.",
-    image: "/panduan-siswa/08-asesmen.png",
   },
   {
     id: "kuis",
