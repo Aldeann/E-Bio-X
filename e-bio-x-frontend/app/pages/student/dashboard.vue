@@ -277,12 +277,12 @@
                   @click="openPractice(s)"
                   :disabled="s.practice_available === false"
                   :title="s.practice_available === false
-                    ? 'Belum ada soal latihan yang disetujui guru untuk bagian ini.'
-                    : 'Buka sesi latihan yang menyesuaikan dengan jawabanmu.'"
+                    ? 'Bagian ini belum punya soal latihan dari guru. Baca materinya dulu, ya.'
+                    : 'Yuk coba—tingkat soalnya mengikuti jawabanmu, jadi pas buat kamu.'"
                   class="w-full px-3 py-2 rounded-lg bg-amber-700 hover:bg-amber-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center justify-center gap-1"
                 >
                   <Icon name="material-symbols:auto-awesome" class="w-4 h-4" />
-                  Latihan adaptif
+                  Coba latihan adaptif
                   <span v-if="s.practice_total" class="text-[11px] font-normal opacity-90">
                     ({{ s.practice_total }} soal)
                   </span>
@@ -295,10 +295,10 @@
                   Buka materi
                 </button>
                 <p v-if="s.practice_available === false" class="text-[11px] text-gray-500">
-                  Belum ada soal latihan yang disetujui guru untuk bagian ini.
+                  Bagian ini belum punya soal latihan dari guru. Baca materinya dulu, ya.
                 </p>
                 <p v-else-if="s.recently_practiced" class="text-[11px] text-gray-500">
-                  Baru kamu latih - ulangi besok agar lebih efektif.
+                  Baru kamu latih, ya. Besok bisa dicoba lagi biar makin mantap.
                 </p>
               </div>
             </div>
@@ -310,11 +310,11 @@
             class="mt-3 rounded-xl border border-line bg-surface-muted p-3"
           >
             <p class="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1">
-              Belum bisa dinilai
+              Belum cukup untuk dinilai
             </p>
             <p class="text-xs text-gray-500 mb-2">
-              Bagian berikut dijawab terlalu sedikit untuk dinilai, jadi sengaja
-              tidak diberi peringkat.
+              Jawaban di bagian ini masih sedikit, jadi belum kami beri peringkat.
+              Kalau penasaran, coba latih sebentar, ya.
             </p>
             <ul class="space-y-1">
               <li
@@ -332,7 +332,7 @@
                   class="shrink-0 px-2.5 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-[11px] font-semibold flex items-center gap-1"
                 >
                   <Icon name="material-symbols:auto-awesome" class="w-3.5 h-3.5" />
-                  Latihan adaptif
+                  Coba latihan
                 </button>
               </li>
             </ul>

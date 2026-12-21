@@ -9,7 +9,9 @@
         </span>
       </div>
       <p class="text-sm text-gray-500 mt-1">
-        Langkah singkat memakai setiap fitur siswa di E-Bio X, dari masuk hingga keluar.
+        Panduan santai untuk menemani kamu menjelajah E-Bio X—dari masuk sampai pulang.
+
+        Tidak perlu hafal urutannya, cukup ikuti yang kamu butuhkan.
       </p>
     </div>
 
@@ -17,11 +19,11 @@
     <div
       class="rounded-xl border border-green-200 dark:border-green-800 bg-green-50/70 dark:bg-green-950/20 p-4 sm:p-5 mb-6">
       <p class="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed">
-        Panduan ini menjelaskan semua menu pada navigasi siswa beserta cara memakainya.
-        Alurnya: <b>Masuk</b> → <b>Kelas Saya</b> → <b>Dasbor</b> → <b>Materi</b> →
-        <b>Asesmen Diagnostik</b> → <b>Belajar Materi</b> → <b>Latihan Adaptif</b> →
-        <b>Kuis</b> → <b>Riwayat Belajar</b> → <b>Forum</b> → <b>Akun</b>. Semua gambar
-        ditampilkan penuh langsung di halaman, tidak perlu membukanya terlebih dahulu.
+        Panduan ini mengenalkan semua menu siswa dan cara memakainya dengan bahasa yang
+        enak dibaca. Kalau kamu ingin mengikuti alurnya: <b>Masuk</b> → <b>Kelas Saya</b> →
+        <b>Dasbor</b> → <b>Materi</b> → <b>Asesmen Diagnostik</b> → <b>Belajar Materi</b> →
+        <b>Latihan Adaptif</b> → <b>Kuis</b> → <b>Riwayat Belajar</b> → <b>Forum</b> →
+        <b>Akun</b>. Semua gambar langsung tampil penuh di halaman, jadi tidak perlu diklik lagi.
       </p>
     </div>
 
@@ -171,31 +173,31 @@ const sections = [
   },
   {
     id: "asesmen",
-    title: "Asesmen Diagnostik",
+    title: "Asesmen Diagnostik: Cek Pemahamanmu",
     icon: "material-symbols:fact-check",
-    desc: "Asesmen awal untuk mengukur tingkat pemahamanmu, tersedia di awal setiap bagian.",
+    desc: "Coba sebelum membaca, ya. Hasilnya dipakai supaya materi dan latihan terasa pas buat kamu—bukan untuk nilai.",
     steps: [
-      "Di awal bagian materi, klik kartu <b>Asesmen Diagnostik</b> sebelum membaca konten.",
-      "Kerjakan semua soal asesmen yang muncul.",
-      "Setelah selesai, lihat ringkasan: berapa soal dijawab dan berapa yang benar.",
-      "Lanjut membaca materi bagian tersebut, lalu kerjakan latihan adaptif di akhir bagian.",
+      "Di awal bagian materi, klik kartu <b>Asesmen Diagnostik</b>.",
+      "Jawab apa yang kamu tahu sekarang; tidak perlu hafal dulu.",
+      "Setelah selesai, lihat ringkasan kecilnya dengan santai.",
+      "Baru lanjut baca materi, lalu coba latihan adaptif di akhir bagian.",
     ],
-    note: "Asesmen diagnostik dipakai untuk memetakan pemahaman dan menyesuaikan latihan berikutnya, bukan untuk nilai.",
+    note: "Semua siswa mengerjakan soal yang sama, kok. Jawabanmu membantu guru menyiapkan latihan yang lebih cocok.",
     image: "/panduan-siswa/08-asesmen.png",
   },
   {
     id: "latihan",
-    title: "Latihan Adaptif per Bagian",
+    title: "Latihan Adaptif: Yuk, Coba!",
     icon: "material-symbols:fitness-center",
-    desc: "Latihan yang menyesuaikan tingkat kesulitan dengan jawabanmu, tersedia setelah materi dibaca.",
+    desc: "Soalnya mengikuti kemampuanmu, bukan sebaliknya. Kalau salah, justru itu yang membantu kamu paham.",
     steps: [
-      "Di akhir bagian, klik tombol <b>Latihan adaptif</b> (menampilkan jumlah soal).",
-      "Kerjakan satu soal per layar; tingkat soal mengikuti jawabanmu.",
-      "Pilih satu opsi, lalu klik <b>Periksa Jawaban</b>.",
-      "Perhatikan ikon <b>centang</b> (benar) / <b>silang</b> (salah) beserta pembahasan tiap opsi.",
-      "Klik <b>Soal Berikutnya</b> hingga selesai, lalu lihat ringkasan sesi.",
+      "Di akhir bagian, klik tombol <b>Yuk, coba Latihan Adaptif</b>.",
+      "Kerjakan satu soal per layar; tingkatnya menyesuaikan jawabanmu.",
+      "Pilih satu opsi, lalu klik <b>Cek Jawaban</b>.",
+      "Lihat ikon <b>centang</b> / <b>silang</b> dan pembahasannya—salah itu bukan masalah, kok.",
+      "Klik <b>Soal Berikutnya</b> sampai selesai, lalu lihat ringkasan sesi.",
     ],
-    note: "Jawaban latihan ikut dihitung pada peta pemahaman bagian ini, jadi kerjakan dengan sungguh-sungguh.",
+    note: "Hasilnya dipakai untuk melihat mana yang sudah kamu kuasai dan mana yang ingin diulang. Jawab saja apa yang kamu pahami.",
     image: "/panduan-siswa/07-latihan.png",
   },
   {

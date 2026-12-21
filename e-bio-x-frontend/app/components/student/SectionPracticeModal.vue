@@ -9,9 +9,10 @@
         <!-- header -->
         <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <div class="min-w-0">
-            <h3 class="font-semibold text-gray-800 dark:text-gray-100">Latihan: {{ sectionTitle }}</h3>
+            <h3 class="font-semibold text-gray-800 dark:text-gray-100">Yuk, coba Latihan Adaptif: {{ sectionTitle }}</h3>
             <p class="text-xs text-gray-500 mt-0.5">
-              Soal latihan disetujui guru. Jawabanmu ikut dihitung pada peta pemahaman bagian ini.
+              Santai saja, tingkat soalnya mengikuti jawabanmu. Tidak perlu takut salah—setiap jawaban
+              justru membantumu tahu mana yang sudah mantap dan mana yang mau kamu baca lagi.
             </p>
           </div>
           <button class="text-gray-400 hover:text-gray-600 shrink-0" @click="close" aria-label="Tutup">
@@ -41,38 +42,43 @@
             >
               <p class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
                 <Icon name="material-symbols:auto-awesome" class="w-4 h-4" />
-                Sesi latihan adaptif
+                Soalnya dibuat mengikuti kamu
               </p>
-              <p class="text-xs text-gray-700 dark:text-gray-300 mt-1">{{ session.basis_text }}</p>
+              <p class="text-xs text-gray-700 dark:text-gray-300 mt-1" :title="session.basis_text">
+                {{ friendlyBasis }}
+              </p>
               <div v-if="session.target_level" class="flex flex-wrap gap-1 mt-2 text-[11px]">
                 <span class="px-1.5 py-0.5 rounded bg-white/70 dark:bg-gray-800 text-gray-700 dark:text-gray-200">
-                  Sasaran: {{ labelId(session.target_level) }}
+                  Fokus latihanmu: {{ labelId(session.target_level) }}
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-white/70 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-                  Komposisi: 60% sasaran · 30% di bawah · 10% di atas
+                  60% sesuai fokusmu · 30% pemanasan · 10% tantangan tambahan
                 </span>
               </div>
-              <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2">{{ session.note }}</p>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2" :title="session.note">
+                {{ friendlyNote }}
+              </p>
               <p
                 v-if="session.focus_available && session.focus_text"
                 class="text-[11px] text-indigo-600 dark:text-indigo-300 mt-1.5 flex items-start gap-1"
               >
                 <Icon name="material-symbols:target" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                {{ session.focus_text }}
+                Sesi ini juga menyoroti soal yang paling sering terlewat, biar kamu bisa menaklukkannya.
               </p>
               <p
                 v-if="session.exit_message"
                 class="text-[11px] text-gray-600 dark:text-gray-300 mt-1.5 flex items-start gap-1"
+                :title="session.exit_message"
               >
                 <Icon name="material-symbols:flag" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                {{ session.exit_message }}
+                {{ friendlyExit }}
               </p>
               <p
                 v-if="totalAvailable > questions.length"
                 class="text-[11px] text-gray-500 dark:text-gray-400 mt-1.5 flex items-start gap-1"
               >
                 <Icon name="material-symbols:view-carousel" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                Sesi ini menampilkan {{ questions.length }} dari {{ totalAvailable }} soal. Sisa soalnya muncul di sesi berikutnya.
+                Sesi ini menampilkan {{ questions.length }} dari {{ totalAvailable }} soal. Sisanya menunggu kamu di sesi berikutnya.
               </p>
             </div>
 
@@ -139,17 +145,17 @@
                     : 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800'"
                 >
                   <p class="text-sm font-semibold" :class="feedback.is_correct ? 'text-green-700 dark:text-green-400' : 'text-amber-700 dark:text-amber-400'">
-                    {{ feedback.is_correct ? 'Benar.' : 'Belum tepat.' }}
+                    {{ feedback.is_correct ? 'Mantap, benar!' : 'Belum tepat, tapi nggak apa-apa.' }}
                   </p>
                   <p v-if="feedback.misconception" class="text-xs text-gray-600 dark:text-gray-300 mt-1">
-                    <span class="font-semibold">Kesalahpahaman yang tercatat:</span> {{ feedback.misconception }}
+                    <span class="font-semibold">Bagian yang masih bikin bingung:</span> {{ feedback.misconception }}
                   </p>
                   <p v-if="feedback.explanation" class="text-xs text-gray-600 dark:text-gray-300 mt-1">
                     {{ feedback.explanation }}
                   </p>
                 </div>
                 <div class="mt-3 text-xs text-gray-500">
-                  Latihan bagian ini: {{ feedback.practice_answered }} soal dijawab, {{ feedback.practice_correct }} benar.
+                  Sejauh ini {{ feedback.practice_answered }} soal kamu jawab, {{ feedback.practice_correct }} di antaranya tepat. Teruskan, ya!
                 </div>
               </div>
 
@@ -159,9 +165,9 @@
             <!-- done -->
             <div v-else-if="finished" class="text-center py-8">
               <Icon name="material-symbols:task-alt" class="w-12 h-12 text-green-600 mx-auto mb-2" />
-              <p class="text-sm font-semibold text-gray-800 dark:text-gray-100">Latihan selesai</p>
+              <p class="text-sm font-semibold text-gray-800 dark:text-gray-100">Sesi latihan selesai — kerja bagus!</p>
               <p class="text-xs text-gray-500 mt-1">
-                {{ summary.answered }} soal dijawab, {{ summary.correct }} benar.
+                {{ summary.answered }} soal kamu kerjakan, {{ summary.correct }} di antaranya tepat.
               </p>
               <div
                 v-if="exitNow"
@@ -179,7 +185,7 @@
                 class="mt-4 text-left rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3"
               >
                 <p class="text-xs font-semibold text-amber-700 dark:text-amber-300">
-                  Masih keliru di {{ wrongQuestions.length }} soal ini:
+                  {{ wrongQuestions.length }} soal ini masih bisa kamu taklukkan:
                 </p>
                 <ul class="mt-1.5 space-y-1">
                   <li
@@ -193,17 +199,17 @@
                 </ul>
               </div>
               <p class="text-xs text-gray-400 mt-2">
-                Angka ini masuk ke peta pemahaman bagian ini, terpisah dari kuis dan soal interaktif.
+                Hasil ini dipakai untuk melihat bagian yang sudah kuat dan yang ingin kamu ulang. Bukan nilai, ya.
               </p>
               <p
                 v-if="liveHasMore"
                 class="text-xs text-gray-500 mt-3"
               >
-                Masih ada {{ liveRemaining }} soal yang belum kamu latih di bagian ini.
+                Masih ada {{ liveRemaining }} soal yang belum kamu coba di bagian ini. Penasaran?
               </p>
               <div class="mt-4 flex items-center justify-center gap-2">
                 <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm" @click="restart">
-                  {{ liveHasMore ? 'Lanjut sesi berikutnya' : 'Latihan lagi' }}
+                  {{ liveHasMore ? 'Coba sesi berikutnya' : 'Latihan lagi, yuk' }}
                 </button>
                 <button class="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg text-sm" @click="close">
                   Tutup
@@ -220,7 +226,7 @@
             :disabled="index === 0 || !!feedback"
             @click="index--"
           >
-            Sebelumnya
+            Kembali
           </button>
           <button
             v-if="!feedback"
@@ -228,14 +234,14 @@
             :disabled="selected === null || submitting"
             @click="submit"
           >
-            {{ submitting ? 'Menilai...' : 'Periksa Jawaban' }}
+            {{ submitting ? 'Mengecek...' : 'Cek Jawaban' }}
           </button>
           <button
             v-else
             class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm"
             @click="next"
           >
-            {{ index + 1 >= questions.length ? 'Selesai' : 'Soal Berikutnya' }}
+            {{ index + 1 >= questions.length ? 'Lihat Hasil' : 'Soal Berikutnya' }}
           </button>
         </div>
       </div>
@@ -258,7 +264,7 @@ const toast = useToast();
 
 const questions = ref([]);
 const session = ref(null);
-const emptyMessage = ref("Belum ada soal latihan yang disetujui guru untuk bagian ini.");
+const emptyMessage = ref("Bagian ini belum punya soal latihan dari guru. Sementara, baca materinya dulu, ya.");
 const index = ref(0);
 const selected = ref(null);
 const feedback = ref(null);
@@ -281,6 +287,37 @@ const wrongQuestions = computed(() =>
   feedbacks.value.filter((f) => !f.ok).map((f) => f.text)
 );
 
+// Kalimat ramah untuk siswa. Angka dan aturan tetap diambil dari data server;
+// teks mentahnya disimpan di atribut title supaya tetap bisa diperiksa.
+const friendlyBasis = computed(() => {
+  const s = session.value;
+  if (!s) return "";
+  if (s.target_label) {
+    return `Kami menyusun soalnya supaya pas dengan kamu sekarang: fokus di ${s.target_label.toLowerCase()}, ada soal pemanasan, dan sedikit tantangan biar kamu makin jago.`;
+  }
+  return "Soalnya disusun mengikuti jawabanmu, supaya kamu bisa belajar tanpa merasa kewalahan.";
+});
+
+const friendlyNote = computed(() =>
+  "Soal yang muncul sudah disetujui gurumu, jadi kamu bisa belajar dengan tenang."
+);
+
+const friendlyExit = computed(() => {
+  const s = session.value;
+  const status = s?.exit_status;
+  const p = s?.progress || {};
+  if (status === "mastered") {
+    return "Keren, bagian ini sudah kamu kuasai! Mau lanjut ke tantangan berikutnya?";
+  }
+  if (status === "in_progress") {
+    return `Baru ${p.answered || 0} soal yang kamu jawab. Tidak perlu terburu-buru—yang penting tiap jawaban kamu pahami.`;
+  }
+  if (status === "needs_reinforcement") {
+    return "Masih ada bagian yang bisa diperkuat. Coba lagi sebentar, ya—salah satu cara tercepat untuk benar-benar paham.";
+  }
+  return "Belum ada jawaban. Mulai dari soal pertama saja, pelan-pelan juga tidak apa-apa.";
+});
+
 // Status keluar sesi (Fase 3 lanjutan): dihitung dari agregat yang baru saja
 // dikirim server (summary), memakai ambang yang sama dengan backend
 // (session.pass_score / session.pass_min_sample). Tidak ada angka yang
@@ -295,7 +332,7 @@ const exitNow = computed(() => {
   if (answered < min) {
     return {
       tone: "neutral",
-      text: `Baru ${answered} dari minimal ${min} soal terjawab di bagian ini.`,
+      text: `Baru ${answered} dari ${min} soal yang disarankan. Nggak apa-apa, lanjut saja sedikit lagi.`,
     };
   }
   if (acc >= pass) {
@@ -303,13 +340,13 @@ const exitNow = computed(() => {
     return {
       tone: "good",
       text: next
-        ? `Bagian ini sudah tuntas (akurasi ${acc}%). Tantang soal ${next} berikutnya.`
-        : `Bagian ini sudah tuntas (akurasi ${acc}%). Ulangi besok agar pemahamanmu bertahan.`,
+        ? `Mantap, ${acc}% jawabanmu tepat! Bagian ini sudah kamu kuasai—berani coba tingkat ${next}?`
+        : `Mantap, ${acc}% jawabanmu tepat! Ulangi besok supaya makin melekat, ya.`,
     };
   }
   return {
     tone: "warn",
-    text: `Akurasi bagian ini ${acc}%, masih di bawah ${pass}%. Latih lagi.`,
+    text: `${acc}% jawabanmu sudah tepat. Sedikit lagi menuju ${pass}%—coba sesi berikutnya, ya.`,
   };
 });
 

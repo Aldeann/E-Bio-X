@@ -889,7 +889,7 @@ definePageMeta({
               <div v-if="practiceSections.length" class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
                 <p class="text-sm font-semibold text-indigo-700 dark:text-indigo-300 mb-2 flex items-center justify-center gap-1">
                   <Icon name="material-symbols:auto-awesome" class="w-4 h-4" />
-                  Latihan adaptif
+                  Latihan Adaptif—yuk coba lagi
                 </p>
                 <div class="flex flex-wrap justify-center gap-2">
                   <button
@@ -970,14 +970,14 @@ definePageMeta({
               />
               <div class="min-w-0 flex-1">
                 <p class="text-[11px] uppercase tracking-wide font-semibold text-cyan-700 dark:text-cyan-300">
-                  Awali pembelajaran bagian ini
+                  Yuk, cek pemahamanmu dulu
                 </p>
                 <p class="font-semibold text-gray-800 dark:text-gray-100 mt-0.5">
                   Asesmen Diagnostik ({{ activeDiagnosticTotal }} soal)
                 </p>
                 <p class="text-sm text-gray-600 dark:text-gray-300 mt-0.5">
-                  Kerjakan dulu sebelum membaca materi. Soalnya tetap dan dipakai untuk
-                  memetakan pemahamanmu, bukan untuk nilai.
+                  Sebelum membaca, coba jawab {{ activeDiagnosticTotal }} soal ini apa adanya, ya.
+                  Hasilnya bukan nilai—cuma dipakai supaya materi dan latihan berikutnya terasa pas buat kamu.
                 </p>
               </div>
               <button
@@ -985,7 +985,7 @@ definePageMeta({
                 class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-semibold flex items-center justify-center gap-1"
               >
                 <Icon name="material-symbols:play-arrow" class="w-4 h-4" />
-                Kerjakan Asesmen Diagnostik
+                Coba Asesmen Diagnostik
               </button>
             </div>
             <p
@@ -993,8 +993,8 @@ definePageMeta({
               class="mt-3 text-xs text-amber-600 dark:text-amber-400 flex items-start gap-1"
             >
               <Icon name="material-symbols:lock" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              Selesaikan asesmen diagnostik bagian ini ({{ activeDiagnosticAnswered }}/{{ activeDiagnosticRequired }})
-              sebelum lanjut ke bagian berikutnya.
+              Baru {{ activeDiagnosticAnswered }} dari {{ activeDiagnosticRequired }} soal yang kamu jawab.
+              Sisanya {{ activeDiagnosticRequired - activeDiagnosticAnswered }} lagi—selesai dulu, ya, baru lanjut.
             </p>
           </div>
 
@@ -1026,7 +1026,7 @@ definePageMeta({
               class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-1"
             >
               <Icon name="material-symbols:auto-awesome" class="w-4 h-4" />
-              Latihan adaptif ({{ activePracticeTotal }} soal)
+              Yuk, coba Latihan Adaptif ({{ activePracticeTotal }} soal)
             </button>
           </div>
 

@@ -156,7 +156,7 @@
             <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
               <h4 class="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
                 <Icon name="material-symbols:auto-awesome" class="w-5 h-5 text-green-600" />
-                Latihan Adaptif
+                Latihan Adaptif (bisa diulang kapan saja)
               </h4>
               <!-- Kartu ini dulu berjudul "Soal Interaktif" dan selalu menampilkan
                    0 / 0 / 0%: tipe soal itu tidak pernah dijawab siapa pun dari

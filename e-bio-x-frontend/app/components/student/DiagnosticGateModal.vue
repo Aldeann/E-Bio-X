@@ -9,7 +9,7 @@
         <!-- header -->
         <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <div class="min-w-0">
-            <h3 class="font-semibold text-gray-800 dark:text-gray-100">Asesmen Diagnostik belum selesai</h3>
+            <h3 class="font-semibold text-gray-800 dark:text-gray-100">Asesmen Diagnostik-nya masih menunggu, ya</h3>
             <p class="text-xs text-gray-500 mt-0.5 truncate">{{ sectionTitle }}</p>
           </div>
           <button
@@ -25,17 +25,19 @@
           <div class="rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3 flex gap-2">
             <Icon name="material-symbols:lock" class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
             <p class="text-sm text-amber-800 dark:text-amber-200">
-              Bagian ini punya asesmen diagnostik. Selesaikan dulu sebelum pindah
-              ke bagian lain — asesmen ini tidak bisa dilewati.
+              Bagian ini diawali Asesmen Diagnostik. Selesaikan dulu, ya, sebelum
+              lanjut—biar kamu sendiri tahu seberapa paham kamu sebelum membaca.
             </p>
           </div>
           <p class="text-xs text-gray-600 dark:text-gray-300 mt-3">
             Progres bagian ini:
             <b>{{ answered }}</b> dari <b>{{ required }}</b> soal terjawab.
+            <span v-if="required > answered">Sisanya {{ required - answered }} soal lagi—sebentar lagi selesai, kok.</span>
+            <span v-else>Sudah lengkap, kamu boleh lanjut!</span>
           </p>
           <p class="text-[11px] text-gray-400 mt-1">
-            Soal tetap dan tidak menilai kamu; jawabanmu hanya dipakai guru untuk
-            mengukur tingkat materi.
+            Tenang, soalnya tetap dan tidak memberi nilai. Jawabanmu cuma dipakai guru
+            supaya materinya terasa pas untukmu.
           </p>
         </div>
 
@@ -53,7 +55,7 @@
             @click="start"
           >
             <Icon name="material-symbols:fact-check" class="w-4 h-4" />
-            Kerjakan Asesmen Diagnostik
+            Yuk, kerjakan sekarang
           </button>
         </div>
       </div>

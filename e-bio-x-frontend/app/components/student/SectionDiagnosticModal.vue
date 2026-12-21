@@ -11,7 +11,7 @@
           <div class="min-w-0">
             <h3 class="font-semibold text-gray-800 dark:text-gray-100">Asesmen Diagnostik: {{ sectionTitle }}</h3>
             <p class="text-xs text-gray-500 mt-0.5">
-              Soal tetap, tidak menyesuaikan jawabanmu. Digunakan untuk mengukur tingkat materi, bukan untuk berlatih.
+              Coba jawab apa yang kamu tahu sekarang—tidak perlu hafal dulu, ya. Ini bukan ujian, jadi tidak ada nilai yang mengintai.
             </p>
           </div>
           <button class="text-gray-400 hover:text-gray-600 shrink-0" @click="close" aria-label="Tutup">
@@ -41,11 +41,13 @@
             >
               <p class="text-xs font-semibold text-cyan-700 dark:text-cyan-300 flex items-center gap-1">
                 <Icon name="material-symbols:fact-check" class="w-4 h-4" />
-                Mode diagnostik (non-adaptif)
+                Mode diagnostik · urutan tetap
               </p>
-              <p class="text-xs text-gray-700 dark:text-gray-300 mt-1">{{ session.basis_text }}</p>
+              <p class="text-xs text-gray-700 dark:text-gray-300 mt-1" :title="session.basis_text">
+                Semua siswa mendapat soal yang sama dan urutannya tetap, supaya hasilnya adil. Jawabanmu tidak mengubah soal berikutnya—jadi cukup jawab apa yang kamu pahami.
+              </p>
               <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
-                Jawabanmu tidak mengubah urutan soal. Semua siswa mengerjakan set yang sama.
+                Tenang, hasilnya hanya dipakai untuk menyiapkan materi dan latihan yang pas buatmu.
               </p>
             </div>
 
@@ -99,14 +101,14 @@
                     : 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800'"
                 >
                   <p class="text-sm font-semibold" :class="feedback.is_correct ? 'text-green-700 dark:text-green-400' : 'text-amber-700 dark:text-amber-400'">
-                    {{ feedback.is_correct ? 'Benar.' : 'Belum tepat.' }}
+                    {{ feedback.is_correct ? 'Mantap, benar!' : 'Belum tepat, nggak apa-apa.' }}
                   </p>
                   <p v-if="feedback.explanation" class="text-xs text-gray-600 dark:text-gray-300 mt-1">
                     {{ feedback.explanation }}
                   </p>
                 </div>
                 <div class="mt-3 text-xs text-gray-500">
-                  Asesmen bagian ini: {{ feedback.diagnostic_answered }} soal dijawab, {{ feedback.diagnostic_correct }} benar.
+                  Progres asesmenmu: {{ feedback.diagnostic_answered }} dari {{ questions.length }} soal terjawab. Terus saja, apa adanya sudah cukup.
                 </div>
               </div>
 
@@ -116,16 +118,16 @@
             <!-- done -->
             <div v-else-if="finished" class="text-center py-8">
               <Icon name="material-symbols:task-alt" class="w-12 h-12 text-cyan-600 mx-auto mb-2" />
-              <p class="text-sm font-semibold text-gray-800 dark:text-gray-100">Asesmen selesai</p>
+              <p class="text-sm font-semibold text-gray-800 dark:text-gray-100">Asesmen selesai — makasih, ya!</p>
               <p class="text-xs text-gray-500 mt-1">
-                {{ summary.answered }} soal dijawab, {{ summary.correct }} benar.
+                {{ summary.answered }} soal kamu jawab, {{ summary.correct }} di antaranya tepat.
               </p>
               <p class="text-xs text-gray-400 mt-2">
-                Jawaban ini membantu guru mengetahui tingkat materi ini. Hasilnya tidak muncul sebagai nilai.
+                Jawabanmu membantu guru menyiapkan materi dan latihan yang lebih pas. Tenang, ini tidak muncul sebagai nilai.
               </p>
               <div class="mt-4 flex items-center justify-center gap-2">
                 <button class="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg text-sm" @click="close">
-                  Tutup
+                  Sip, lanjut baca materi
                 </button>
               </div>
             </div>
@@ -139,7 +141,7 @@
             :disabled="index === 0 || !!feedback"
             @click="index--"
           >
-            Sebelumnya
+            Kembali
           </button>
           <button
             v-if="!feedback"
@@ -147,14 +149,14 @@
             :disabled="selected === null || submitting"
             @click="submit"
           >
-            {{ submitting ? 'Menilai...' : 'Periksa Jawaban' }}
+            {{ submitting ? 'Mengecek...' : 'Cek Jawaban' }}
           </button>
           <button
             v-else
             class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2 rounded-lg text-sm"
             @click="next"
           >
-            {{ index + 1 >= questions.length ? 'Selesai' : 'Soal Berikutnya' }}
+            {{ index + 1 >= questions.length ? 'Lihat Hasil' : 'Soal Berikutnya' }}
           </button>
         </div>
       </div>
@@ -177,7 +179,7 @@ const toast = useToast();
 
 const questions = ref([]);
 const session = ref(null);
-const emptyMessage = ref("Belum ada soal diagnostik yang disetujui guru untuk bagian ini.");
+const emptyMessage = ref("Bagian ini belum punya soal diagnostik dari guru. Coba bagian lain dulu, ya.");
 const index = ref(0);
 const selected = ref(null);
 const feedback = ref(null);

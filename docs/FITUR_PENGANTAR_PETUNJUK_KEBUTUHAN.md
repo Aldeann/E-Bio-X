@@ -18,6 +18,12 @@ tidak mengubah perilaku fitur lain.
 > **Asesmen Diagnostik ΓåÆ baca materi ΓåÆ Latihan Adaptif**. Perubahan ini
 > berlaku baik di halaman materi maupun di Panduan Penggunaan siswa.
 
+> **Pembaruan bahasa:** seluruh kalimat siswa untuk *Asesmen Diagnostik* dan
+> *Latihan Adaptif* kini memakai gaya **kamu/-mu**, humble, dan mengundang
+> (mis. "Yuk, cek pemahamanmu dulu", "Coba jawab apa yang kamu tahu sekarang").
+> Istilah resmi tetap dipertahankan; angka dan aturan tetap berasal dari server,
+> hanya kalimat penyampainya yang dibuat lebih ramah untuk siswa SMA.
+
 ---
 
 ## 1. Ringkasan
@@ -256,10 +262,10 @@ Materi virus ini isinya mulai dari pengertian virus, struktur, cara ia berkemban
 ### Petunjuk Pembelajaran (5 poin)
 ```
 Bagian-bagian materi ini urut dari atas ke bawah. Klik saja di menu sebelah kiri untuk pindah, dan posisimu tersimpan otomatis.
-Di setiap bagian ada dua macam soal. Asesmen Diagnostik soalnya tetap dan dipakai untuk memetakan tingkat pemahamanmu, jadi jawab sesuai pemahamanmu apa adanya. Letaknya di awal bagian, sebelum kamu membaca konten. Latihan Adaptif ada di akhir bagian; soalnya menyesuaikan kamu, jadi kalau jawabanmu banyak yang salah, soalnya bisa jadi lebih mudah.
-Asesmen Diagnostik ini tidak bisa dilewati. Kamu baru bisa pindah ke bagian lain setelah semua soal diagnostik bagian yang sedang dibuka habis dijawab. Kalau dicoba pindah lebih dulu, akan muncul peringatan dan kamu diminta mengerjakannya dulu.
-Kalau ada bagian yang susah, tulis di Catatan atau tanya di Forum Diskusi. Bagian yang ditandai lebih mudah dicari lagi nanti.
-Kuis Terkait di atas materi sebaiknya dikerjakan setelah semua bagian selesai, sebagai gambaran akhir pemahamanmu.
+Di setiap bagian ada dua macam soal yang bisa kamu coba. Asesmen Diagnostik ada di awal bagian—coba jawab apa yang kamu tahu sekarang, ya. Soalnya tetap dan hasilnya cuma dipakai supaya materi dan latihan terasa pas buat kamu, bukan untuk nilai. Latihan Adaptif ada di akhir bagian; tingkat soalnya mengikuti jawabanmu, jadi tidak perlu takut salah.
+Asesmen Diagnostik-nya perlu diselesaikan dulu sebelum pindah ke bagian lain, biar kamu sendiri tahu seberapa paham kamu. Kalau belum selesai, kami akan mengingatkan dengan santai, bukan menghakimi.
+Kalau ada bagian yang bikin bingung, tulis di Catatan atau tanya di Forum Diskusi, ya. Bagian yang ditandai lebih mudah dicari lagi nanti.
+Kuis Terkait di atas materi boleh dikerjakan setelah semua bagian selesai, sebagai gambaran akhir pemahamanmu.
 ```
 
 ### Kebutuhan Belajar (5 poin)
