@@ -20,6 +20,23 @@ const sidebarOpen = ref(false);
 const studyGuideOpen = ref(true);
 const learningNeedsOpen = ref(true);
 const bookReferencesOpen = ref(true);
+
+// Ubah URL (http/https) pada teks referensi menjadi tautan yang bisa diklik.
+// Teks selain URL tetap dirender sebagai teks biasa (aman, tanpa v-html).
+const linkify = (text) => {
+  const s = String(text || "");
+  const re = /(https?:\/\/[^\s]+)/g;
+  const parts = [];
+  let last = 0;
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    if (m.index > last) parts.push({ type: "text", value: s.slice(last, m.index) });
+    parts.push({ type: "link", value: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push({ type: "text", value: s.slice(last) });
+  return parts.length ? parts : [{ type: "text", value: s }];
+};
 // Kata Pengantar global (satu teks untuk semua materi) dari pengaturan
 // aplikasi. Sama di setiap materi, jadi tidak disimpan per materi.
 const foreword = ref("");
@@ -801,7 +818,16 @@ definePageMeta({
           v-for="(line, i) in (material.book_references || '').split('\n').map((s) => s.trim()).filter(Boolean)"
           :key="i"
         >
-          {{ line }}
+          <template v-for="(part, j) in linkify(line)" :key="j">
+            <a
+              v-if="part.type === 'link'"
+              :href="part.value"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline break-all text-amber-700 dark:text-amber-300 hover:opacity-80"
+            >{{ part.value }}</a>
+            <template v-else>{{ part.value }}</template>
+          </template>
         </li>
       </ul>
     </div>
