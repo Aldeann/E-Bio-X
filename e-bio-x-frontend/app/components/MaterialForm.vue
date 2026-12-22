@@ -225,12 +225,12 @@ onMounted(() => {
               </p>
               <div class="space-y-4">
                 <div>
-                  <label :class="labelClass">Pengantar</label>
+                  <label :class="labelClass">Pengenalan materi</label>
                   <textarea
                     v-model="form.introduction"
                     rows="3"
                     :class="inputClass"
-                    placeholder="Kata pengantar: kenapa website ini dibuat + gambaran isi materi..."
+                    placeholder="Gambaran singkat isi materi ini, supaya siswa tahu apa yang akan dipelajari..."
                   ></textarea>
                 </div>
                 <div>

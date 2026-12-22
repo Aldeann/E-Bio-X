@@ -1,4 +1,4 @@
-# Fitur: Pengantar, Petunjuk Pembelajaran & Kebutuhan Belajar
+# Fitur: Pengenalan Materi, Petunjuk Pembelajaran & Kebutuhan Belajar
 
 Dokumen ini menjelaskan fitur **kartu pembuka di halaman belajar siswa**:
 *Kata Pengantar* (global, satu teks untuk semua materi), *Pengantar*,
@@ -34,7 +34,7 @@ siswa**, tepat sebelum konten bagian:
 | Urutan | Kartu | Sumber data | Warna |
 |---|---|---|---|
 | 1 | **Kata Pengantar** *(global, semua materi)* | `app_settings.foreword` | ungu (bisa dilipat) |
-| 2 | **Pengantar** *(per materi)* | `materials.introduction` | indigo |
+| 2 | **Pengenalan materi** *(per materi)* | `materials.introduction` | indigo |
 | 3 | **Tujuan Pembelajaran** *(sudah ada sebelumnya)* | `materials.learning_objectives` | biru |
 | 4 | **Petunjuk Pembelajaran** | `materials.learning_guide` | kuning (bisa dilipat) |
 | 5 | **Kebutuhan Belajar** | `materials.learning_needs` | hijau (bisa dilipat) |
@@ -250,7 +250,7 @@ default terbuka).
    paragraf (Pengantar) atau satu poin (Petunjuk & Kebutuhan).
 3. Simpan. Kartu langsung tampil di halaman belajar siswa.
 
-### Pengantar per materi (1 paragraf)
+### Pengenalan materi per materi (1 paragraf)
 ```
 Materi virus ini isinya mulai dari pengertian virus, struktur, cara ia berkembang biak, sampai penyakit yang ia bawa dan manfaatnya bagi manusia. Pelan-pelan saja, yang penting benar-benar paham.
 ```

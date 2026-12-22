@@ -163,7 +163,7 @@ const sections = [
     icon: "material-symbols:auto-stories",
     desc: "Halaman isi materi: pengantar, tujuan, konten tiap bagian, dan soal interaktif.",
     steps: [
-      "Baca kartu pembuka: <b>Kata Pengantar</b>, <b>Pengantar</b>, <b>Tujuan Pembelajaran</b>, <b>Petunjuk Pembelajaran</b>, dan <b>Kebutuhan Belajar</b> (klik untuk membuka/menutup).",
+      "Baca kartu pembuka: <b>Kata Pengantar</b>, <b>Pengenalan materi</b>, <b>Tujuan Pembelajaran</b>, <b>Petunjuk Pembelajaran</b>, dan <b>Kebutuhan Belajar</b> (klik untuk membuka/menutup).",
       "Lihat <b>Kuis Terkait</b> bila materi ini punya kuis.",
       "Pilih bagian lewat <b>Daftar Bagian</b>, lalu baca konten dan kerjakan <b>soal interaktif</b> di dalamnya.",
       "Gunakan tombol <b>Diskusi di Forum</b> bila ada yang ingin ditanyakan.",

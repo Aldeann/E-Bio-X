@@ -682,7 +682,7 @@ definePageMeta({
     >
       <p class="font-semibold text-sm text-indigo-800 dark:text-indigo-200 flex items-center gap-1">
         <Icon name="material-symbols:menu-book" class="w-4 h-4" />
-        Pengantar
+        Pengenalan materi
       </p>
       <p
         v-for="(line, i) in (material.introduction || '').split('\n').map((s) => s.trim()).filter(Boolean)"
