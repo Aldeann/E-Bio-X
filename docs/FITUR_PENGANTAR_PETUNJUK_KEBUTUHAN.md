@@ -38,7 +38,8 @@ siswa**, tepat sebelum konten bagian:
 | 3 | **Tujuan Pembelajaran** *(sudah ada sebelumnya)* | `materials.learning_objectives` | biru |
 | 4 | **Petunjuk Pembelajaran** | `materials.learning_guide` | kuning (bisa dilipat) |
 | 5 | **Kebutuhan Belajar** | `materials.learning_needs` | hijau (bisa dilipat) |
-| 6 | Kuis Terkait *(sudah ada sebelumnya)* | kuis materi | hijau |
+| 6 | **Referensi Buku Cetak** *(referensi tambahan)* | `materials.book_references` | amber (bisa dilipat) |
+| 7 | Kuis Terkait *(sudah ada sebelumnya)* | kuis materi | hijau |
 
 Kartu hanya muncul bila datanya terisi (`v-if`), persis seperti pola
 **Tujuan Pembelajaran** yang sudah ada.
@@ -48,9 +49,10 @@ Kartu hanya muncul bila datanya terisi (`v-if`), persis seperti pola
 | Kartu | Isi sebenarnya |
 |---|---|
 | **Kata Pengantar** *(global)* | **Kenapa website ini dikembangkan** — alasan yang sama di semua materi (mis. belajar biologi sering berhenti di hafalan, jadi dibuat website yang bisa langsung dipraktikkan). Ditulis **sekali** oleh admin, tidak diulang per materi. |
-| **Pengantar** *(per materi)* | Pengantar khusus materi itu: gambaran singkat isi materinya. |
+| **Pengenalan materi** *(per materi)* | Gambaran singkat isi materi ini agar siswa tahu apa yang akan dipelajari. |
 | **Petunjuk Pembelajaran** | **Petunjuk penggunaan website** pada materi ini: urutan bagian, cara pindah bagian & penyimpanan posisi, dua jenis soal (Latihan Adaptif yang menyesuaikan vs Asesmen Diagnostik yang tetap), aturan **Asesmen Diagnostik tidak bisa dilewati** (tidak bisa pindah bagian sebelum 10 soal diagnostik selesai), Catatan, Forum Diskusi, dan Kuis Terkait. |
 | **Kebutuhan Belajar** | **Apa yang diperlukan untuk belajar materi ini**: sumber rujukan, koneksi internet, alat tulis, pengetahuan prasyarat, dan perkiraan waktu. |
+| **Referensi Buku Cetak** *(tambahan)* | Daftar buku cetak sebagai referensi tambahan untuk memperdalam materi. Ditulis guru, satu baris = satu buku (format sitasi bebas). Ditampilkan hanya bila diisi. |
 
 > **Catatan bahasa:** isi ketiga kartu ditulis dengan bahasa sehari-hari seperti
 > yang mahasiswa biasa pakai — bukan bahasa formal yang terasa dibuat otomatis.
@@ -208,22 +210,24 @@ Pengantar global di [Bagian 3.6](#36-file-yang-ditambahkanberubah)):
 | `e-bio-x-backend/src/config/database.py` | +3 entri migrasi di `_COMPAT_COLUMNS` |
 | `e-bio-x-backend/src/controllers/material_controller.py` | serializer detail (+3 field), create (+3 field), update (`editable` +3) |
 | `e-bio-x-frontend/app/components/MaterialForm.vue` | +3 textarea di "Informasi Dasar", ikut di `form`/`loadDetail` |
-| `e-bio-x-frontend/app/pages/student/materials/[id].vue` | +3 kartu (Pengantar, Petunjuk, Kebutuhan) + state lipat |
+| `e-bio-x-frontend/app/pages/student/materials/[id].vue` | +4 kartu (Pengenalan materi, Petunjuk, Kebutuhan, Referensi Buku Cetak) + state lipat |
 
 ### 5.1 Backend — model
 ```python
 # src/models/material.py
-introduction   = db.Column(db.Text, nullable=True)
-learning_guide = db.Column(db.Text, nullable=True)
-learning_needs = db.Column(db.Text, nullable=True)
+introduction    = db.Column(db.Text, nullable=True)
+learning_guide  = db.Column(db.Text, nullable=True)
+learning_needs  = db.Column(db.Text, nullable=True)
+book_references = db.Column(db.Text, nullable=True)  # referensi buku cetak tambahan
 ```
 
 ### 5.2 Backend — migrasi otomatis
 ```python
 # src/config/database.py  (_COMPAT_COLUMNS)
-('materials', 'introduction',   'ALTER TABLE materials ADD COLUMN introduction TEXT NULL'),
-('materials', 'learning_guide', 'ALTER TABLE materials ADD COLUMN learning_guide TEXT NULL'),
-('materials', 'learning_needs', 'ALTER TABLE materials ADD COLUMN learning_needs TEXT NULL'),
+('materials', 'introduction',    'ALTER TABLE materials ADD COLUMN introduction TEXT NULL'),
+('materials', 'learning_guide',  'ALTER TABLE materials ADD COLUMN learning_guide TEXT NULL'),
+('materials', 'learning_needs',  'ALTER TABLE materials ADD COLUMN learning_needs TEXT NULL'),
+('materials', 'book_references', 'ALTER TABLE materials ADD COLUMN book_references TEXT NULL'),
 ```
 
 ### 5.3 Backend — API

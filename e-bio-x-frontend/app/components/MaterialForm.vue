@@ -28,6 +28,7 @@ const form = reactive({
   introduction: "",
   learning_guide: "",
   learning_needs: "",
+  book_references: "",
   estimated_time: "",
   status: "draft",
   thumbnail_url: "",
@@ -60,6 +61,7 @@ const loadDetail = async () => {
       introduction: res.introduction || "",
       learning_guide: res.learning_guide || "",
       learning_needs: res.learning_needs || "",
+      book_references: res.book_references || "",
       estimated_time: res.estimated_time || "",
       status: res.status || "draft",
       thumbnail_url: res.thumbnail_url || "",
@@ -250,6 +252,16 @@ onMounted(() => {
                     :class="inputClass"
                     placeholder="Apa yang diperlukan untuk belajar: buku, internet, prasyarat, waktu..."
                   ></textarea>
+                </div>
+                <div>
+                  <label :class="labelClass">Referensi Buku Cetak (tambahan)</label>
+                  <textarea
+                    v-model="form.book_references"
+                    rows="3"
+                    :class="inputClass"
+                    placeholder="Satu baris = satu buku. Contoh: Campbell, N. A., dkk. (2010). Biologi (Edisi 8). Jakarta: Erlangga."
+                  ></textarea>
+                  <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Opsional. Ditampilkan sebagai daftar referensi tambahan untuk siswa.</p>
                 </div>
               </div>
             </div>

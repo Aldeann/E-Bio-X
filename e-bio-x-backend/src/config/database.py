@@ -70,6 +70,9 @@ _COMPAT_COLUMNS = [
     ('materials', 'introduction', 'ALTER TABLE materials ADD COLUMN introduction TEXT NULL'),
     ('materials', 'learning_guide', 'ALTER TABLE materials ADD COLUMN learning_guide TEXT NULL'),
     ('materials', 'learning_needs', 'ALTER TABLE materials ADD COLUMN learning_needs TEXT NULL'),
+    # Referensi buku cetak tambahan (satu baris = satu buku). Metadata
+    # tampilan saja - tidak memengaruhi progres/mastery/asesmen.
+    ('materials', 'book_references', 'ALTER TABLE materials ADD COLUMN book_references TEXT NULL'),
 ]
 
 # Tables added after the first release. create_all() runs before the model

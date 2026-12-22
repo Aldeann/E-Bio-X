@@ -28,12 +28,14 @@ class Material(db.Model):
     # hanya menampilkan kartu yang benar-benar terisi. Ini metadata
     # tampilan saja - tidak memengaruhi progres, mastery, atau asesmen
     # diagnostik karena tidak menambah bagian baru.
-    #   introduction   - pengantar singkat sebelum siswa mulai.
-    #   learning_guide - petunjuk langkah belajar.
-    #   learning_needs - kebutuhan belajar (alat/bahan & prasyarat), ditulis guru.
+    #   introduction    - pengantar singkat sebelum siswa mulai.
+    #   learning_guide  - petunjuk langkah belajar.
+    #   learning_needs  - kebutuhan belajar (alat/bahan & prasyarat), ditulis guru.
+    #   book_references - referensi buku cetak tambahan (satu baris = satu buku).
     introduction = db.Column(db.Text, nullable=True)
     learning_guide = db.Column(db.Text, nullable=True)
     learning_needs = db.Column(db.Text, nullable=True)
+    book_references = db.Column(db.Text, nullable=True)
     estimated_time = db.Column(db.String(50), nullable=True)
     difficulty = db.Column(db.String(20), nullable=True)
     thumbnail_url = db.Column(db.String(255), nullable=True)

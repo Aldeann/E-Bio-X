@@ -19,6 +19,7 @@ const sidebarOpen = ref(false);
 // dilipat supaya halaman tidak terlalu panjang saat dibuka pertama kali.
 const studyGuideOpen = ref(true);
 const learningNeedsOpen = ref(true);
+const bookReferencesOpen = ref(true);
 // Kata Pengantar global (satu teks untuk semua materi) dari pengaturan
 // aplikasi. Sama di setiap materi, jadi tidak disimpan per materi.
 const foreword = ref("");
@@ -765,6 +766,39 @@ definePageMeta({
       >
         <li
           v-for="(line, i) in (material.learning_needs || '').split('\n').map((s) => s.trim()).filter(Boolean)"
+          :key="i"
+        >
+          {{ line }}
+        </li>
+      </ul>
+    </div>
+
+    <div
+      v-if="material.book_references"
+      class="mb-6 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 overflow-hidden"
+    >
+      <button
+        type="button"
+        class="w-full flex items-center justify-between gap-2 p-4 text-left"
+        @click="bookReferencesOpen = !bookReferencesOpen"
+      >
+        <span class="font-semibold text-sm text-amber-800 dark:text-amber-200 flex items-center gap-1">
+          <Icon name="material-symbols:menu-book-outline" class="w-4 h-4" />
+          Referensi Buku Cetak
+          <span class="font-normal text-xs text-amber-700 dark:text-amber-300">(referensi tambahan)</span>
+        </span>
+        <Icon
+          name="material-symbols:expand-more"
+          class="w-5 h-5 text-amber-700 dark:text-amber-300 transition-transform"
+          :class="bookReferencesOpen ? 'rotate-180' : ''"
+        />
+      </button>
+      <ul
+        v-show="bookReferencesOpen"
+        class="list-disc list-inside text-sm text-amber-800 dark:text-amber-200 px-4 pb-4 space-y-1"
+      >
+        <li
+          v-for="(line, i) in (material.book_references || '').split('\n').map((s) => s.trim()).filter(Boolean)"
           :key="i"
         >
           {{ line }}

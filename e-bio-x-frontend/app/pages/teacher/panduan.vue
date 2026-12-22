@@ -148,7 +148,7 @@ const sections = [
       "Klik <b>Buat Materi</b>, lalu isi judul, mata pelajaran, fase, kelas, dan topik.",
       "Gunakan <b>Filter kelas</b> untuk menyaring daftar materi.",
       "Klik judul atau tombol <b>Ubah</b> untuk membuka <b>Penyusun Materi</b> dan mengatur bagian, konten, gambar, serta tujuan pembelajaran.",
-      "Lengkapi kartu <b>pengantar</b>, <b>petunjuk belajar</b>, dan <b>kebutuhan belajar</b> pada materi agar siswa tahu cara memakainya.",
+      "Lengkapi kartu <b>pengenalan materi</b>, <b>petunjuk belajar</b>, <b>kebutuhan belajar</b>, dan <b>referensi buku cetak</b> (referensi tambahan) pada materi agar siswa tahu cara memakainya.",
       "Manfaatkan tombol <b>Pratinjau</b> (tampilan siswa), <b>Analisis</b> (progres), <b>Terbitkan/Tarik</b>, dan <b>Hapus</b>.",
     ],
     image: "/panduan/05-materi.png",
