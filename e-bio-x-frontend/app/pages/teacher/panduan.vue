@@ -15,7 +15,7 @@
       class="rounded-xl border border-green-200 dark:border-green-800 bg-green-50/70 dark:bg-green-950/20 p-4 sm:p-5 mb-6">
       <p class="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed">
         Panduan ini menjelaskan semua menu pada sidebar guru beserta cara memakainya.
-        Alurnya: <b>Masuk</b> → <b>Dasbor</b> → <b>Analisis Hasil Belajar</b> → <b>Wawasan ML</b> →
+        Alurnya: <b>Masuk</b> → <b>Dasbor</b> → <b>Analisis Hasil Belajar</b> → <b>ML Insight</b> →
         <b>Materi</b> → <b>Kuis</b> → <b>Bank Soal</b> → <b>Latihan per Bagian</b> →
         <b>Forum</b> → <b>Pembahasan AI</b> → <b>Akun</b>. Semua gambar ditampilkan penuh
         langsung di halaman, tidak perlu membukanya terlebih dahulu.
@@ -126,11 +126,11 @@ const sections = [
   },
   {
     id: "ml-insights",
-    title: "Wawasan ML (Machine Learning)",
+    title: "ML Insight",
     icon: "material-symbols:psychology",
     desc: "Analisis penguasaan, profil belajar, dan rekomendasi berbasis data.",
     steps: [
-      "Buka menu <b>Wawasan ML</b>.",
+      "Buka menu <b>ML Insight</b>.",
       "Klik <b>Latih / Latih Ulang Model</b> untuk memperbarui model dari data terbaru.",
       "Perhatikan pesan hasil pelatihan: status <b>Decision Tree</b> dan <b>K-Means</b> beserta metriknya.",
       "Cek keterangan <b>cakupan model</b> (per kelas atau gabungan) sebelum menafsirkan hasil.",

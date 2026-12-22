@@ -1,7 +1,7 @@
 <template>
   <div>
     <PageHeader
-      title="Wawasan Machine Learning"
+      title="ML Insight"
       subtitle="Analisis penguasaan, profil belajar, dan rekomendasi berbasis data."
     >
       <button
