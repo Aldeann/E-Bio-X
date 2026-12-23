@@ -2,12 +2,14 @@
   <Teleport to="body">
     <div
       v-if="open"
-      class="fixed inset-0 z-50 bg-black/50 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 sm:p-6"
       @click.self="close"
     >
-      <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl w-full max-w-2xl my-4">
+      <!-- Kartu dibatasi tinggi layar: header (tombol tutup) & footer tetap terlihat,
+           hanya isi soal yang bergulir saat soal panjang. -->
+      <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl w-full max-w-2xl flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-hidden">
         <!-- header -->
-        <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="shrink-0 flex items-start justify-between gap-3 px-5 py-4 border-b border-gray-200 dark:border-gray-700">
           <div class="min-w-0">
             <h3 class="font-semibold text-gray-800 dark:text-gray-100">Yuk, coba Latihan Adaptif: {{ sectionTitle }}</h3>
             <p class="text-xs text-gray-500 mt-0.5">
@@ -20,7 +22,7 @@
           </button>
         </div>
 
-        <div class="px-5 py-4">
+        <div class="flex-1 min-h-0 overflow-y-auto px-5 py-4">
           <div v-if="loading" class="text-center py-10 text-gray-500">
             <Icon name="mdi:loading" class="w-8 h-8 animate-spin mx-auto" />
           </div>
@@ -220,7 +222,7 @@
         </div>
 
         <!-- footer nav -->
-        <div v-if="!loading && !loadError && questions.length && !finished" class="flex items-center justify-between gap-2 px-5 py-3 border-t border-gray-200 dark:border-gray-700">
+        <div v-if="!loading && !loadError && questions.length && !finished" class="shrink-0 flex items-center justify-between gap-2 px-5 py-3 border-t border-gray-200 dark:border-gray-700">
           <button
             class="border border-gray-300 dark:border-gray-600 px-3 py-2 rounded-lg text-sm disabled:opacity-30"
             :disabled="index === 0 || !!feedback"
